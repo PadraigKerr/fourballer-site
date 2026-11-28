@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed — Fourballer</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/">Fourballer</a>
+  <div class="tag">Email</div>
+</header>
+
+<main>
+  <div class="card">
+    <div id="ok">
+      <h1>Email confirmed</h1>
+      <p>Go back to the Fourballer app and sign in.</p>
+    </div>
+    <div id="bad" hidden>
+      <h1>This link did not work</h1>
+      <p>
+        This link has expired or was already used. Open Fourballer and sign
+        in, or ask for a new link.
+      </p>
+    </div>
+    <p>
+      Need help? <a href="/support/">Contact support</a>.
+    </p>
+  </div>
+</main>
+
+<footer>
+  &copy; Fourballer &middot;
+  <a href="/">Home</a> &middot;
+  <a href="/privacy/">Privacy</a> &middot;
+  <a href="/terms/">Terms</a>
+</footer>
+
+<script>
+// Supabase appends #error=...&error_description=... when a confirmation link
+// has expired or been used. Only the presence of "error" is checked; nothing
+// is stored, sent or displayed from the hash.
+(function () {
+  if (/(^|[#&])error=/.test(window.location.hash)) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('bad').hidden = false;
+  }
+})();
+</script>
+
+</body>
+</html>
