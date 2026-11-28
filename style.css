@@ -191,7 +191,7 @@ a.button {
   display: inline-block;
   padding: 12px 20px;
   border-radius: 10px;
-  background: #1f6b3a;
+  background: var(--green);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
