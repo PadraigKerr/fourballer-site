@@ -185,3 +185,14 @@ blockquote {
   border-radius: 0 10px 10px 0;
 }
 blockquote p:last-child { margin-bottom: 0; }
+
+/* fourballer.com/confirmed: the Open Fourballer button (#2021) */
+a.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #1f6b3a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
