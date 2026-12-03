@@ -48,7 +48,10 @@
 // goes into the app's own link on this device.
 (function () {
   var t = new URLSearchParams(window.location.search).get('t');
-  if (!t || !/^[A-Za-z0-9_-]{4,64}$/.test(t)) {
+  // No code at all: show nothing extra (Bruce, 2 Dec, FourBaller#2179).
+  if (!t) return;
+  // A code that is present but malformed still gets the "isn't complete" line.
+  if (!/^[A-Za-z0-9_-]{4,64}$/.test(t)) {
     document.getElementById('bad').hidden = false;
     return;
   }
