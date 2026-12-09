@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Fourballer</title>
+<link rel="stylesheet" href="/style.css">
+<script>
+// FourBaller#2324: the short "confirm your email" link, fourballer.com/v/<code>.
+// GitHub Pages has no server-side redirects or path rewrites, so every path
+// that isn't a file lands on this page (with status 404), and this script
+// hands a well-formed /v/<code> on to the confirm function at once:
+//   /v/<code>   production  email-verify-link?c=<code>
+//   /vs/<code>  staging     email-verify-link?c=<code>
+// The code is 22 letters and digits; anything else is an ordinary "not
+// found". No storage, no other network request: the code goes only into the
+// one URL below. location.replace keeps this page out of the history.
+(function () {
+  var FN = {
+    v: 'https://qoazouclnnklpfdjyuwy.supabase.co/functions/v1/email-verify-link',
+    vs: 'https://fivuxftmltnpmmmfmssv.supabase.co/functions/v1/email-verify-link'
+  };
+  var m = /^\/(v|vs)\/([0-9A-Za-z]{22})\/?$/.exec(window.location.pathname);
+  if (!m) return;
+  document.documentElement.setAttribute('data-confirm', '1');
+  window.location.replace(FN[m[1]] + '?c=' + m[2]);
+})();
+</script>
+<style>
+  html[data-confirm] #missing { display: none; }
+  html:not([data-confirm]) #confirming { display: none; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/">Fourballer</a>
+</header>
+
+<main>
+  <div class="card">
+    <!-- PLACEHOLDER WORDING (FourBaller#2324): every line on this page is a
+         placeholder until Bruce rules on it. -->
+    <p id="confirming">Confirming your email…</p>
+    <p id="missing">This page isn't here. <a href="/">Go to the Fourballer home page</a>.</p>
+    <noscript><p>To confirm your email, open this link in your phone's browser with JavaScript on.</p></noscript>
+  </div>
+</main>
+
+</body>
+</html>
