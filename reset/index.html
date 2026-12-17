@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+  THE RESET LINK'S "OPEN IN FOURBALLER" PAGE (#2792, option B; Patrick,
+  16 Dec 2026, c7771951127). The reset email links here:
+    https://fourballer.com/reset/#token_hash=<hash>&type=recovery&to=<redirect>
+  and this page hands the hash to the app as
+    fourballer://reset-password?token_hash=<hash>&type=recovery
+  (fourballer-dev:// when `to` names the dev build's reset link; any other
+  `to` is ignored). The app verifies it (app/src/data/accountauth.js
+  openRecovery). Source of truth: FourBaller site/reset/index.html; served
+  as reset/index.html (see the PR's "Hosting"). scripts/reset-page.test.js
+  holds every rule below.
+
+  SECURITY (Patrick's conditions, c7771951127):
+  - IT NEVER VERIFIES. No fetch, no XHR, no form, no request of any kind:
+    connect-src, form-action and every other fetch directive are 'none'.
+    So a mail scanner or prefetch that loads this page, even one that runs
+    the script, spends nothing; only the app's verifyOtp does.
+  - The hash is read from the #fragment ONLY, which browsers never send to
+    the server, so the page's host never sees it (a ?query is ignored, so a
+    token never sits in a query string that reaches server logs). A mail
+    scanner that wraps links sees the whole URL, but can't spend the token.
+    It is then cleared from the address bar and this tab's history entry.
+  - No referrer, no third-party anything, no analytics, no storage, no
+    images, no fonts: one inline script and one inline style, each pinned
+    by its hash in the CSP below.
+  - It never opens the app by itself: a button, as /join (an automatic open
+    shows an "invalid address" alert on an iPhone without the app).
+
+  WORDS: placeholders for Bruce's review (#2792). Nothing else says them.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M3qvgPnETsZQMcX6yi6ntkcCUUoea1djey1UB+ShO4M='; style-src 'sha256-OEv+vExdLenPMMuiHTYqcGM4oY7VZzhSafa1BhOXcGc='; img-src 'none'; connect-src 'none'; font-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Reset your password · Fourballer</title>
+<style>
+body{margin:0;background:#F6F7F4;color:#1B1B1B;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:420px;margin:0 auto;padding:40px 20px}
+.mark{font-weight:700;color:#1E6F3E;font-size:20px;margin:0 0 24px}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h1{font-size:22px;line-height:1.3;margin:0 0 12px}
+p{margin:0 0 14px}
+.go{display:block;text-align:center;padding:14px 18px;border-radius:10px;background:#1E6F3E;color:#fff;text-decoration:none;font-weight:600;margin:20px 0 16px}
+.small{font-size:14px;color:#6B7280}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="mark">Fourballer</p>
+  <div class="card">
+    <h1>Reset your password</h1>
+    <div id="open" hidden>
+      <p>Tap the button to open Fourballer and choose a new password.</p>
+      <a id="go" class="go" href="#" rel="noreferrer">Open in Fourballer</a>
+      <p class="small">Open this email on the phone that has Fourballer.</p>
+    </div>
+    <p id="bad" hidden>This link isn’t complete. Ask for a new one in Fourballer.</p>
+    <noscript><p>Open this email on the phone that has Fourballer.</p></noscript>
+  </div>
+</main>
+<script>
+(function () {
+  var SCHEMES = ['fourballer', 'fourballer-dev'];
+  var HASH = /^[A-Za-z0-9_-]{16,256}$/;
+  var params = function (s) {
+    try { return new URLSearchParams(s); } catch (e) { return new URLSearchParams(''); }
+  };
+  var from = params(location.hash.replace(/^#/, ''));
+  var hash = from.get('token_hash');
+  var type = from.get('type');
+  var to = from.get('to');
+  try {
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  } catch (e) { /* the address bar keeps it; nothing is sent either way */ }
+  if (!hash || !HASH.test(hash) || type !== 'recovery') {
+    document.getElementById('bad').hidden = false;
+    return;
+  }
+  var scheme = 'fourballer';
+  var m = /^([a-z-]+):\/\/reset-password\/?$/.exec(to || '');
+  if (m && SCHEMES.indexOf(m[1]) >= 0) scheme = m[1];
+  document.getElementById('go').href =
+    scheme + '://reset-password?token_hash=' + encodeURIComponent(hash) + '&type=recovery';
+  document.getElementById('open').hidden = false;
+})();
+</script>
+</body>
+</html>
