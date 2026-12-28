@@ -26,9 +26,23 @@ privacy/          /privacy  — App Store Connect "Privacy Policy URL" (required
 terms/            /terms
 support/          /support  — App Store Connect "Support URL" (required)
 style.css         design tokens copied from the app's theme.js
+404.html          every missing path; hands /v/<code> and /vs/<code> on
+                  (the short confirm link, FourBaller#2324)
 CNAME             fourballer.com
 .nojekyll         serve files as-is, no Jekyll processing
 ```
+
+### The short confirm link: `/v/<code>` (FourBaller#2324)
+
+The "confirm your email" link is `https://fourballer.com/v/<code>`, where
+`<code>` is 22 letters and digits. Pages has no server-side redirects, so
+`/v/<code>` is not a file: Pages serves `404.html` (status 404), whose script
+sends a well-formed code on with `location.replace` to the confirm function,
+`email-verify-link?c=<code>`, on production. `/vs/<code>` does the same for
+staging. Anything else is an ordinary "not found" page. The site holds no
+secret: both function URLs are public, and the code is checked, single use,
+by the function. No universal-link file (`.well-known/apple-app-site-association`)
+exists here, so nothing claims `/v/` for the app.
 
 Directories rather than `privacy.html` so the URLs are clean
 (`fourballer.com/privacy`) without server-side rewriting.
