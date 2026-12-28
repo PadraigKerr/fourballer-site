@@ -51,9 +51,11 @@ below), which hands the code to the same function.
 
 With the production app (`X7GCC6PFKC.com.fourballer.app`, built with
 `applinks:fourballer.com`) installed, iOS opens these links in the app and in
-no other app: `/reset` and `/reset/*` (the password-reset link, so a rogue
+no other app: `/reset` and `/reset/` (the password-reset link, so a rogue
 app that claims `fourballer://` can no longer be handed it), `/join` and
-`/join/*` (invitations) and `/v/*` (the short confirm link). A reset link
+`/join/` (invitations) and `/v/<code>` with a 22-character code (the short
+confirm link). Exactly the paths the app reads: anything else under them,
+such as a malformed `/v/` link, stays on this site. A reset link
 whose `#fragment` names the dev build (`to=fourballer-dev://…`, staging) is
 excluded and stays on the page. Without the app, or on a desktop, the pages
 work as before. The app reads each link as the page would hand it on
