@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fourballer</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .open { display: inline-block; padding: 12px 18px; border-radius: 10px; background: var(--green); color: #fff; text-decoration: none; font-weight: 600; }
+  .open:hover { color: #fff; background: var(--green-dark); }
+  #noapp { margin-top: 20px; color: var(--grey); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/">Fourballer</a>
+</header>
+
+<main>
+  <div class="card">
+    <!-- Words: Bruce, FourBaller#2324 (D-1147, 11 Dec), exactly as recorded.
+         The email-verify-link function 302s here (FourBaller#3525) with
+         ?s=confirmed|expired|used&app=fourballer|fourballer-dev[&e=expired|invalid].
+         confirmed.js shows one state and opens the app. -->
+    <section id="s-confirmed" hidden>
+      <h1>You're confirmed ⛳</h1>
+      <p>Your email is confirmed for Fourballer. Head back to the app to carry on.</p>
+    </section>
+    <section id="s-expired" hidden>
+      <h1>This link has expired</h1>
+      <p>Links last 24 hours. Open Fourballer, go to Profile › Email, and tap "send it again".</p>
+    </section>
+    <section id="s-used" hidden>
+      <h1>Already confirmed</h1>
+      <p>This email is already confirmed. Nothing more to do.</p>
+    </section>
+
+    <p><a id="open" class="open" href="fourballer://email-confirmed?error=invalid">Open Fourballer</a></p>
+
+    <div id="noapp" hidden>
+      <p>Confirmed — open Fourballer on your phone to carry on.</p>
+      <p>Don't have it yet? Fourballer is in beta on TestFlight. Ask the person who invited you for an invite.</p>
+    </div>
+  </div>
+</main>
+
+<script src="/confirmed/confirmed.js"></script>
+</body>
+</html>
