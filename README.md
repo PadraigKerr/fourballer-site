@@ -29,7 +29,10 @@ style.css         design tokens copied from the app's theme.js
 404.html          every missing path; hands /v/<code> and /vs/<code> on
                   (the short confirm link, FourBaller#2324)
 CNAME             fourballer.com
-.nojekyll         serve files as-is, no Jekyll processing
+.nojekyll         serve files as-is, no Jekyll processing (it is also what
+                  lets Pages serve the dot-directory .well-known/)
+.well-known/apple-app-site-association
+                  Universal Links (FourBaller#2910)
 ```
 
 ### The short confirm link: `/v/<code>` (FourBaller#2324)
@@ -41,8 +44,35 @@ sends a well-formed code on with `location.replace` to the confirm function,
 `email-verify-link?c=<code>`, on production. `/vs/<code>` does the same for
 staging. Anything else is an ordinary "not found" page. The site holds no
 secret: both function URLs are public, and the code is checked, single use,
-by the function. No universal-link file (`.well-known/apple-app-site-association`)
-exists here, so nothing claims `/v/` for the app.
+by the function. With the app installed, `/v/` opens the app instead (see
+below), which hands the code to the same function.
+
+### Universal Links: `.well-known/apple-app-site-association` (FourBaller#2910)
+
+With the production app (`X7GCC6PFKC.com.fourballer.app`, built with
+`applinks:fourballer.com`) installed, iOS opens these links in the app and in
+no other app: `/reset` and `/reset/*` (the password-reset link, so a rogue
+app that claims `fourballer://` can no longer be handed it), `/join` and
+`/join/*` (invitations) and `/v/*` (the short confirm link). A reset link
+whose `#fragment` names the dev build (`to=fourballer-dev://…`, staging) is
+excluded and stays on the page. Without the app, or on a desktop, the pages
+work as before. The app reads each link as the page would hand it on
+(FourBaller `app/src/data/universallink.js`), and FourBaller keeps a copy of
+this file at `site/.well-known/apple-app-site-association` that its tests
+check against the app's config: change both together.
+
+Pages serves the file, which has no extension, as
+`application/octet-stream` and cannot set headers; Apple's CDN has taken
+that from other Pages sites, and the second check below confirms it for this
+one. No redirect may sit in front of the file. Check after a
+deploy: `curl -sI https://fourballer.com/.well-known/apple-app-site-association`
+(200, no redirect) and
+`curl -s https://app-site-association.cdn-apple.com/a/v1/fourballer.com`
+(Apple's cached copy, refreshed within about a day).
+
+Android App Links need `.well-known/assetlinks.json` with the Play app-signing
+certificate's SHA-256. It is not here yet: that fingerprint is Patrick's to
+copy from Play Console (FourBaller#2910).
 
 Directories rather than `privacy.html` so the URLs are clean
 (`fourballer.com/privacy`) without server-side rewriting.

@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X7GCC6PFKC.com.fourballer.app"],
+        "components": [
+          {
+            "/": "/reset*",
+            "#": "*fourballer-dev*",
+            "exclude": true,
+            "comment": "A staging reset link (to=fourballer-dev://reset-password) stays on the page, which hands it to the dev build."
+          },
+          { "/": "/reset", "comment": "Password reset, token hash in the #fragment (FourBaller#2792, #2910)." },
+          { "/": "/reset/*", "comment": "Password reset, token hash in the #fragment (FourBaller#2792, #2910)." },
+          { "/": "/join", "comment": "Invitation, ?t=<code> (FourBaller#1561)." },
+          { "/": "/join/*", "comment": "Invitation, ?t=<code> (FourBaller#1561)." },
+          { "/": "/v/*", "comment": "Short confirm link, production (FourBaller#2324)." }
+        ]
+      }
+    ]
+  }
+}
