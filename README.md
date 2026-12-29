@@ -25,6 +25,7 @@ index.html        landing page
 privacy/          /privacy  — App Store Connect "Privacy Policy URL" (required)
 terms/            /terms
 support/          /support  — App Store Connect "Support URL" (required)
+confirmed/        /confirmed — the confirm link's state page (FourBaller#3525)
 style.css         design tokens copied from the app's theme.js
 404.html          every missing path; hands /v/<code> and /vs/<code> on
                   (the short confirm link, FourBaller#2324)
@@ -75,6 +76,19 @@ deploy: `curl -sI https://fourballer.com/.well-known/apple-app-site-association`
 Android App Links need `.well-known/assetlinks.json` with the Play app-signing
 certificate's SHA-256. It is not here yet: that fingerprint is Patrick's to
 copy from Play Console (FourBaller#2910).
+
+### The confirm link's state page: `/confirmed/` (FourBaller#3525)
+
+A Supabase function can't serve a page without a custom domain (a GET's
+`text/html` is rewritten to `text/plain`), so `email-verify-link` 302s here
+once its `CONFIRM_PAGE_URL` is set, with
+`?s=confirmed|expired|used&app=fourballer|fourballer-dev[&e=expired|invalid]`.
+The page shows that state's words (Bruce, D-1147), tries
+`<app>://email-confirmed[?error=<e>]` once, and keeps the [Open Fourballer]
+button; for Confirmed and Already confirmed it shows the "No app on this
+device" lines after about 1.5 s. Any other query shows the Expired words
+and links `fourballer://email-confirmed?error=invalid`. The script
+(`confirmed/confirmed.js`) writes nothing from the query into the page.
 
 Directories rather than `privacy.html` so the URLs are clean
 (`fourballer.com/privacy`) without server-side rewriting.
