@@ -24,8 +24,11 @@
   <div class="card">
     <!-- Words: Bruce, FourBaller#2324 (D-1147, 11 Dec), exactly as recorded.
          The email-verify-link function 302s here (FourBaller#3525) with
-         ?s=confirmed|expired|used&app=fourballer|fourballer-dev[&e=expired|invalid].
-         confirmed.js shows one state and opens the app. -->
+         ?s=confirmed|expired|used|failed|mismatch&app=fourballer|fourballer-dev[&e=expired|invalid].
+         confirmed.js shows one state and opens the app.
+         failed and mismatch: Bruce, 30 Dec 2026 17:18 ET (FourBaller#2266
+         c8236415421, item 5: "5 - those two suggestions"), exactly as recorded.
+         He ruled the line only, so those two have no heading. -->
     <section id="s-confirmed" hidden>
       <h1>You're confirmed ⛳</h1>
       <p>Your email is confirmed for Fourballer. Head back to the app to carry on.</p>
@@ -37,6 +40,12 @@
     <section id="s-used" hidden>
       <h1>Already confirmed</h1>
       <p>This email is already confirmed. Nothing more to do.</p>
+    </section>
+    <section id="s-failed" hidden>
+      <p>We couldn't confirm your email just now. Open the Fourballer app and send the link again.</p>
+    </section>
+    <section id="s-mismatch" hidden>
+      <p>This link is for an old email address. Open the Fourballer app and send a new link.</p>
     </section>
 
     <p><a id="open" class="open" href="fourballer://email-confirmed?error=invalid">Open Fourballer</a></p>
