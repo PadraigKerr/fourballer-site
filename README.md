@@ -82,9 +82,11 @@ copy from Play Console (FourBaller#2910).
 A Supabase function can't serve a page without a custom domain (a GET's
 `text/html` is rewritten to `text/plain`), so `email-verify-link` 302s here
 once its `CONFIRM_PAGE_URL` is set, with
-`?s=confirmed|expired|used&app=fourballer|fourballer-dev[&e=expired|invalid]`.
-The page shows that state's words (Bruce, D-1147), tries
-`<app>://email-confirmed[?error=<e>]` once, and keeps the [Open Fourballer]
+`?s=confirmed|expired|used|failed|mismatch&app=fourballer|fourballer-dev[&e=expired|invalid]`.
+The page shows that state's words (Bruce, D-1147; failed and mismatch,
+Bruce 30 Dec 2026, FourBaller#2266), tries
+`<app>://email-confirmed[?error=<e>]` once (`?error=failed` or
+`?error=mismatch` for those two), and keeps the [Open Fourballer]
 button; for Confirmed and Already confirmed it shows the "No app on this
 device" lines after about 1.5 s. Any other query shows the Expired words
 and links `fourballer://email-confirmed?error=invalid`. The script
